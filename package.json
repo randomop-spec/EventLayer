@@ -1,0 +1,24 @@
+{
+  "name": "eventlayer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n types,sdk,server,ui,test-app -c blue,green,red,yellow,cyan \"pnpm --filter @eventlayer/types dev\" \"pnpm --filter @eventlayer/sdk dev\" \"pnpm --filter @eventlayer/server dev\" \"pnpm --filter @eventlayer/ui dev\" \"pnpm --filter @eventlayer/test-app dev\"",
+    "build": "pnpm --filter @eventlayer/types build && pnpm --filter @eventlayer/sdk build && pnpm --filter @eventlayer/server build && pnpm --filter @eventlayer/ui build",
+    "test": "vitest run",
+    "lint": "eslint 'packages/*/src/**/*.{ts,tsx}'",
+    "format": "prettier --write 'packages/*/src/**/*.{ts,tsx,css,json}'",
+    "format:check": "prettier --check 'packages/*/src/**/*.{ts,tsx,css,json}'"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "concurrently": "^9.0.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.3.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  }
+}
